@@ -2,6 +2,10 @@
 
 Turn receipt photos into checked, editable data, then download a spreadsheet.
 
+![A made-up receipt beside its editable fields, with two checks showing that the amounts add up](screenshot.png)
+
+*The values in this picture are test data, not a reply from Claude.*
+
 - **Reads photos and PDFs.** Merchant, date, items, service charge, tax, rounding and total.
 - **Checks the arithmetic.** Plain code adds up the printed amounts and flags a receipt that doesn't balance, which often reveals a misread number.
 - **Easy to correct.** Edit any field beside the photo. The checks update as you type.
@@ -66,3 +70,7 @@ The app stores nothing. A receipt is held in memory while it is read, then only 
 - Behind a proxy, start uvicorn with `--proxy-headers` and `--forwarded-allow-ips` set to the proxy's address. Otherwise all visitors share one hourly limit.
 - Run one server process, because the hourly limit is kept in its memory.
 - Limit the request body size at your host or proxy.
+
+## How it was made
+
+I built this with the help of AI coding assistants.
