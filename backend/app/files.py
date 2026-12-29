@@ -57,7 +57,11 @@ def clean_image(data: bytes) -> bytes:
         with Image.open(io.BytesIO(data), formats=FORMATS) as image:
             if image.width * image.height > MAX_PIXELS:
                 raise FileProblem("That photo has too many pixels. Please use a smaller one.")
-            upright = ImageOps.exif_transpose(image).convert("RGBA")
+            upright = ImageOps.exif_transpose(image)
+            if upright.mode.startswith("I"):
+                # 16-bit grey, as some scanners make. A plain convert would turn nearly all of it white.
+                upright = upright.convert("I").point(lambda v: v / 257).convert("L")
+            upright = upright.convert("RGBA")
     except FileProblem:
         raise
     except Exception as problem:  # damaged files fail in many ways while decoding

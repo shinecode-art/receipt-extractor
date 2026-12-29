@@ -113,6 +113,12 @@ def test_transparent_png_gets_a_white_background(api):
     assert min(sent_image(state).getpixel((10, 10))) > 250
 
 
+def test_16_bit_scan_keeps_its_print(api):
+    browser, state = api
+    send(browser, photo(kind="PNG", mode="I;16", color=20_000))
+    assert all(abs(c - 78) < 5 for c in sent_image(state).getpixel((10, 10)))
+
+
 def test_pdf_is_sent_as_a_document(api):
     browser, state = api
     assert send(browser, pdf(), "bill.pdf").status_code == 200
